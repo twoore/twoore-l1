@@ -32,7 +32,7 @@ namespace epee
   namespace net_utils
   {
     inline
-    bool is_ip_local(boost::uint32_t ip)
+    bool is_ip_local(uint32_t ip)
     {
       /*
       local ip area
@@ -55,7 +55,7 @@ namespace epee
       return false;
     }
     inline
-    bool is_ip_loopback(boost::uint32_t ip)
+    bool is_ip_loopback(uint32_t ip)
     {
       if( (ip | 0xffffff00) == 0xffffff7f)
         return true;
