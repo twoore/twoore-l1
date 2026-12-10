@@ -11,6 +11,8 @@
 #include "Serialization/SerializationTools.h"
 #include "version.h"
 
+using namespace boost::placeholders;
+
 namespace {
   template <typename T>
   static bool print_as_json(const T& obj) {

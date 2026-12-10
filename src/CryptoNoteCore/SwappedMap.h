@@ -3,6 +3,8 @@
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 #pragma once
+#include <iostream>
+#include <iomanip>
 
 #include <cstdint>
 #include <fstream>
