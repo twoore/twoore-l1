@@ -122,7 +122,9 @@ __attribute__((unused))
 // You may add here other checkpoints using the following format:
 // {<block height>, "<block hash>"},
 const std::initializer_list<CheckpointData> CHECKPOINTS = {
-  //{ 10000, "84b6345731e2702cdaadc6ce5e5238c4ca5ecf48e3447136b2ed829b8a95f3ad" },
+    { 1000, "306700863ba28b024e358559879fe0b36a8982ea164bf4be4ca8cd199d063a46" },
+    { 2000, "c4d62ddc7deb12f252e951808bf66e493304341a55eaba9ffdad6c64a00824cb" },
+    { 3000, "de25d08e2fdc7215743369e1c61ea39c9d3b40e0e3bd65f130255d6db77c4553" },
 };
 } // CryptoNote
 
