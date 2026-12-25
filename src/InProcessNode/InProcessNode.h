@@ -4,6 +4,8 @@
 
 #pragma once
 
+#include <memory>
+
 #include "INode.h"
 #include "ITransaction.h"
 #include "CryptoNoteProtocol/ICryptoNoteProtocolQuery.h"

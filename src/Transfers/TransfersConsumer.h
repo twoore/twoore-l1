@@ -4,6 +4,8 @@
 
 #pragma once
 
+#include <memory>
+
 #include "IBlockchainSynchronizer.h"
 #include "ITransfersSynchronizer.h"
 #include "TransfersSubscription.h"

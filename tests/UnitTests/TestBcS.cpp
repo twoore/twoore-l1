@@ -3,6 +3,7 @@
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 #include "gtest/gtest.h"
+#include <thread>
 
 #include "Transfers/BlockchainSynchronizer.h"
 #include "Transfers/TransfersConsumer.h"
@@ -718,8 +719,8 @@ TEST_F(BcSTest, poolSynchronizationCheckError) {
   EventWaiter e;
   std::error_code errc;
   o1.syncFunc = [&](std::error_code ec) {
-    e.notify();
     errc = ec;
+    e.notify();
   };
 
   m_sync.addObserver(&o1);
@@ -944,8 +945,8 @@ TEST_F(BcSTest, poolSynchronizationCheckConsumerReturnError) {
   EventWaiter e;
   std::error_code errc;
   o1.syncFunc = [&](std::error_code ec) {
-    e.notify();
     errc = ec;
+    e.notify();
   };
 
   m_sync.addObserver(&o1);
@@ -1009,8 +1010,8 @@ TEST_F(BcSTest, checkConsumerError) {
   EventWaiter e;
   std::error_code errc;
   o1.syncFunc = [&](std::error_code ec) {
-    e.notify();
     errc = ec;
+    e.notify();
   };
 
   generator.generateEmptyBlocks(10);

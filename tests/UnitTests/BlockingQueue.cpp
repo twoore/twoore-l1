@@ -195,3 +195,4 @@ TEST(BlockingQueue, AllowsMoveOnly)
 
   ASSERT_EQ(*popval, 100);
 }
+#include <thread>

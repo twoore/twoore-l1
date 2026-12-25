@@ -4,6 +4,8 @@
 
 #pragma once
 
+#include <memory>
+
 #include "INode.h"
 // #include "WalletSynchronizationContext.h"
 #include "WalletLegacy/WalletSendTransactionContext.h"

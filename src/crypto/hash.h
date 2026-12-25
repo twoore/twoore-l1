@@ -33,7 +33,7 @@ namespace Crypto {
   public:
 
     cn_context();
-    ~cn_context();
+    ~cn_context() noexcept;
 #if !defined(_MSC_VER) || _MSC_VER >= 1800
     cn_context(const cn_context &) = delete;
     void operator=(const cn_context &) = delete;

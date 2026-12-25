@@ -4,6 +4,8 @@
 
 #pragma once
 
+#include <memory>
+
 #include "crypto/hash.h"
 #include "IWalletLegacy.h"
 #include "ITransfersContainer.h"

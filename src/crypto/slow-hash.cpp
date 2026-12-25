@@ -29,9 +29,9 @@ namespace Crypto {
     }
   }
 
-  cn_context::~cn_context() {
-    if (!VirtualFree(data, 0, MEM_RELEASE)) {
-      throw bad_alloc();
+  cn_context::~cn_context() noexcept {
+    if (data != nullptr) {
+      VirtualFree(data, 0, MEM_RELEASE);
     }
   }
 
@@ -49,9 +49,9 @@ namespace Crypto {
     mlock(data, MAP_SIZE);
   }
 
-  cn_context::~cn_context() {
-    if (munmap(data, MAP_SIZE) != 0) {
-      throw bad_alloc();
+  cn_context::~cn_context() noexcept {
+    if (data != MAP_FAILED) {
+      munmap(data, MAP_SIZE);
     }
   }
 

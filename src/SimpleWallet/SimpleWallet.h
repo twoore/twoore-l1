@@ -4,6 +4,8 @@
 
 #pragma once
 
+#include <memory>
+
 #include <condition_variable>
 #include <future>
 #include <memory>

@@ -386,3 +386,4 @@ TEST(ContextGroupTests, ContextGroupIsWaitingNestedSpawnsEvenThoughItWasInterrup
   ASSERT_FALSE(contextFinished);
   ASSERT_TRUE(nestedContextFinished);
 }
+#include <thread>

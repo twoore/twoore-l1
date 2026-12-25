@@ -6,6 +6,7 @@
 
 #include <future>
 #include <chrono>
+#include <thread>
 #include <array>
 
 #include "EventWaiter.h"
@@ -102,8 +103,6 @@ struct SaveOnInitWalletObserver: public CryptoNote::IWalletLegacyObserver {
   std::stringstream stream;
 };
 
-static const uint64_t TEST_BLOCK_REWARD = 70368744177663;
-
 CryptoNote::TransactionId TransferMoney(CryptoNote::WalletLegacy& from, CryptoNote::WalletLegacy& to, int64_t amount, uint64_t fee, uint64_t mixIn = 0, const std::string& extra = "") {
   CryptoNote::WalletLegacyTransfer transfer;
   transfer.amount = amount;
@@ -142,7 +141,9 @@ void WaitWalletLoad(TrivialWalletObserver* observer) {
 class WalletLegacyApi : public ::testing::Test
 {
 public:
-  WalletLegacyApi() : m_currency(CryptoNote::CurrencyBuilder(m_logger).currency()), generator(m_currency) {
+  WalletLegacyApi() : m_currency(CryptoNote::CurrencyBuilder(m_logger).currency()),
+    TEST_BLOCK_REWARD(m_currency.moneySupply() >> m_currency.emissionSpeedFactor()),
+    generator(m_currency) {
   }
 
   void SetUp() override;
@@ -163,6 +164,7 @@ protected:
 
   Logging::ConsoleLogger m_logger;
   CryptoNote::Currency m_currency;
+  const uint64_t TEST_BLOCK_REWARD;
 
   TestBlockchainGenerator generator;
 
@@ -1500,8 +1502,8 @@ TEST_F(WalletLegacyApi, afterShutdownAndInitWalletDoesNotSendNotificationsRelate
   ASSERT_NO_FATAL_FAILURE(WaitWalletSync(bobWalletObserver.get()));
 
   std::vector<CryptoNote::WalletLegacyTransfer> transfers;
-  transfers.push_back({ aliceAddress1, TEST_BLOCK_REWARD / 10 });
-  transfers.push_back({ aliceAddress2, TEST_BLOCK_REWARD / 5 });
+  transfers.push_back({ aliceAddress1, static_cast<int64_t>(TEST_BLOCK_REWARD / 10) });
+  transfers.push_back({ aliceAddress2, static_cast<int64_t>(TEST_BLOCK_REWARD / 5) });
   bob->sendTransaction(transfers, m_currency.minimumFee());
   std::error_code sendResult;
   ASSERT_NO_FATAL_FAILURE(WaitWalletSend(bobWalletObserver.get(), sendResult));
@@ -1742,7 +1744,9 @@ TEST_F(WalletLegacyApi, outdatedUnconfirmedTransactionDeletedOnNewBlock) {
 
   GetOneBlockRewardAndUnlock(wallet, walletObserver, node, currency, blockchainGenerator);
 
-  const std::string ADDRESS = "2634US2FAz86jZT73YmM8u5GPCknT2Wxj8bUCKivYKpThFhF2xsjygMGxbxZzM42zXhKUhym6Yy6qHHgkuWtruqiGkDpX6m";
+  CryptoNote::AccountBase randomAccount;
+  randomAccount.generate();
+  const std::string ADDRESS = currency.accountAddressAsString(randomAccount);
   node.setNextTransactionToPool();
   auto id = wallet.sendTransaction({ADDRESS, static_cast<int64_t>(TEST_BLOCK_REWARD - m_currency.minimumFee())}, m_currency.minimumFee());
   WaitWalletSend(&walletObserver);
@@ -1778,7 +1782,9 @@ TEST_F(WalletLegacyApi, outdatedUnconfirmedTransactionDeletedOnLoad) {
 
   GetOneBlockRewardAndUnlock(wallet, walletObserver, node, currency, blockchainGenerator);
 
-  const std::string ADDRESS = "2634US2FAz86jZT73YmM8u5GPCknT2Wxj8bUCKivYKpThFhF2xsjygMGxbxZzM42zXhKUhym6Yy6qHHgkuWtruqiGkDpX6m";
+  CryptoNote::AccountBase randomAccount;
+  randomAccount.generate();
+  const std::string ADDRESS = currency.accountAddressAsString(randomAccount);
   node.setNextTransactionToPool();
   auto id = wallet.sendTransaction({ADDRESS, static_cast<int64_t>(TEST_BLOCK_REWARD - m_currency.minimumFee())}, m_currency.minimumFee());
   WaitWalletSend(&walletObserver);

@@ -4,6 +4,8 @@
 
 #pragma once
 
+#include <memory>
+
 #include "INode.h"
 #include "SynchronizationState.h"
 #include "IBlockchainSynchronizer.h"

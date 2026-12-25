@@ -58,6 +58,7 @@
 #include <google/sparsehash/sparseconfig.h>
 #include <stdlib.h>             // for malloc/free
 #include <stdio.h>              // to read/write tables
+#include <cstring>
 #ifdef HAVE_STDINT_H
 #include <stdint.h>             // the normal place uint16_t is defined
 #endif

@@ -4,6 +4,8 @@
 
 #pragma once
 
+#include <memory>
+
 #include "CryptoNoteCore/Account.h"
 #include "CryptoNoteCore/Currency.h"
 

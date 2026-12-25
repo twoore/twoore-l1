@@ -4,6 +4,8 @@
 
 #pragma once
 
+#include <memory>
+
 #include <cstdint>
 #include <future>
 #include <system_error>

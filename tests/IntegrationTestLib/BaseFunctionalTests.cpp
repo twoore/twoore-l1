@@ -550,3 +550,4 @@ bool BaseFunctionalTests::getNodeTransactionPool(size_t nodeIndex, CryptoNote::I
 
   return true;
 }
+#include <thread>

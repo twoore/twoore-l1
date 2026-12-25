@@ -6,6 +6,8 @@
 
 #include <memory>
 
+#include <memory>
+
 #include <HTTP/HttpRequest.h>
 #include <HTTP/HttpResponse.h>
 #include <System/TcpConnection.h>

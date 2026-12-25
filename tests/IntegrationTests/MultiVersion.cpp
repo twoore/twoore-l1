@@ -232,3 +232,4 @@ void testMultiVersion(const CryptoNote::Currency& currency, System::Dispatcher& 
   MultiVersionTest test(currency, d, config, log);
   test.run();
 }
+#include <thread>

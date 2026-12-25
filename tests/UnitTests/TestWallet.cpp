@@ -148,6 +148,7 @@ public:
     node(generator),
     alice(dispatcher, currency, node),
     FEE(currency.minimumFee()),
+    TEST_BLOCK_REWARD(currency.moneySupply() >> currency.emissionSpeedFactor()),
     FUSION_THRESHOLD(currency.defaultDustThreshold() * 10)
   { }
 
@@ -219,13 +220,17 @@ protected:
 
   const uint64_t SENT = 1122334455;
   const uint64_t FEE;
-  const std::string RANDOM_ADDRESS = "2634US2FAz86jZT73YmM8u5GPCknT2Wxj8bUCKivYKpThFhF2xsjygMGxbxZzM42zXhKUhym6Yy6qHHgkuWtruqiGkDpX6m";
+  const uint64_t TEST_BLOCK_REWARD;
+  std::string RANDOM_ADDRESS;
   const uint64_t FUSION_THRESHOLD;
 };
 
 void WalletApi::SetUp() {
   alice.initialize("pass");
   aliceAddress = alice.createAddress();
+  AccountBase randomAccount;
+  randomAccount.generate();
+  RANDOM_ADDRESS = currency.accountAddressAsString(randomAccount);
 }
 
 void WalletApi::setMinerTo(CryptoNote::WalletGreen& wallet) {
@@ -583,8 +588,6 @@ std::vector<CryptoNote::WalletTransfer> getTransfersFromTransaction(CryptoNote::
 
   return result;
 }
-
-static const uint64_t TEST_BLOCK_REWARD = 70368744177663;
 
 TEST_F(WalletApi, emptyBalance) {
   ASSERT_EQ(0, alice.getActualBalance());
@@ -1901,7 +1904,7 @@ TEST_F(WalletApi, createFusionTransactionCreatesValidFusionTransactionWithoutMix
   wallet.initialize("pass");
   wallet.createAddress();
 
-  generateFusionOutputsAndUnlock(wallet, node, currency, FUSION_THRESHOLD);
+  generateFusionOutputsAndUnlock(wallet, catchNode, currency, FUSION_THRESHOLD);
 
   ASSERT_NE(WALLET_INVALID_TRANSACTION_ID, wallet.createFusionTransaction(FUSION_THRESHOLD, 0));
   ASSERT_TRUE(catchNode.caught);
@@ -1916,9 +1919,9 @@ TEST_F(WalletApi, createFusionTransactionCreatesValidFusionTransactionWithMixin)
   wallet.initialize("pass");
   wallet.createAddress();
 
-  generateFusionOutputsAndUnlock(wallet, node, currency, FUSION_THRESHOLD);
+  generateFusionOutputsAndUnlock(wallet, catchNode, currency, FUSION_THRESHOLD);
 
-  ASSERT_NE(WALLET_INVALID_TRANSACTION_ID, wallet.createFusionTransaction(FUSION_THRESHOLD, 2));
+  ASSERT_NE(WALLET_INVALID_TRANSACTION_ID, wallet.createFusionTransaction(FUSION_THRESHOLD, 1));
   ASSERT_TRUE(catchNode.caught);
   ASSERT_TRUE(currency.isFusionTransaction(catchNode.transaction));
 
@@ -1929,7 +1932,7 @@ TEST_F(WalletApi, createFusionTransactionDoesnotAffectTotalBalance) {
   generateFusionOutputsAndUnlock(alice, node, currency, FUSION_THRESHOLD);
 
   auto totalBalance = alice.getActualBalance() + alice.getPendingBalance();
-  ASSERT_NE(WALLET_INVALID_TRANSACTION_ID, alice.createFusionTransaction(FUSION_THRESHOLD, 2));
+  ASSERT_NE(WALLET_INVALID_TRANSACTION_ID, alice.createFusionTransaction(FUSION_THRESHOLD, 1));
   ASSERT_EQ(totalBalance, alice.getActualBalance() + alice.getPendingBalance());
 }
 
@@ -1972,7 +1975,7 @@ TEST_F(WalletApi, createFusionTransactionThrowsIfTransactionSendError) {
   wallet.initialize("pass");
   wallet.createAddress();
 
-  generateFusionOutputsAndUnlock(wallet, node, currency, FUSION_THRESHOLD);
+  generateFusionOutputsAndUnlock(wallet, catchNode, currency, FUSION_THRESHOLD);
 
   catchNode.setNextTransactionError();
   ASSERT_ANY_THROW(wallet.createFusionTransaction(FUSION_THRESHOLD, 0));

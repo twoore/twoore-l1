@@ -125,7 +125,7 @@ public:
   }
 
   void addMinerAccount() {
-    m_accounts.push_back(reinterpret_cast<const AccountKeys&>(generator.getMinerAccount()));
+    m_accounts.push_back(generator.getMinerAccount().getAccountKeys());
   }
 
   AccountSubscription createSubscription(size_t acc, uint64_t timestamp = 0) {
@@ -264,14 +264,14 @@ namespace {
 
 
 TEST_F(DetachTest, testBlockchainDetach) {
-  uint64_t sendAmount = 70000000000000;
+  uint64_t sendAmount = m_currency.moneySupply() >> m_currency.emissionSpeedFactor();
   auto fee = m_currency.minimumFee();
 
   addMinerAccount();
   addAccounts(2);
   subscribeAccounts();
 
-  generator.generateEmptyBlocks(20);
+  generator.generateEmptyBlocks(m_currency.minedMoneyUnlockWindow() + 1);
   
   syncCompleted = std::promise<std::error_code>();
   syncCompletedFuture = syncCompleted.get_future();

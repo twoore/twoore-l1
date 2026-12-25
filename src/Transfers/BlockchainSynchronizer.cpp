@@ -6,6 +6,7 @@
 
 #include <functional>
 #include <iostream>
+#include <thread>
 #include <sstream>
 #include <unordered_set>
 
@@ -405,10 +406,9 @@ void BlockchainSynchronizer::processBlocks(GetBlocksResponse& response) {
 
     switch (result) {
     case UpdateConsumersResult::errorOccurred:
-      if (setFutureStateIf(State::idle, [this] { return m_futureState != State::stopped; })) {
-        m_observerManager.notify(&IBlockchainSynchronizerObserver::synchronizationCompleted, std::make_error_code(std::errc::invalid_argument));
-      }
-      break;
+      setFutureStateIf(State::idle, [this] { return m_futureState != State::stopped; });
+      m_observerManager.notify(&IBlockchainSynchronizerObserver::synchronizationCompleted, std::make_error_code(std::errc::invalid_argument));
+      return;
 
     case UpdateConsumersResult::nothingChanged:
       if (m_node.getLastKnownBlockHeight() != m_node.getLastLocalBlockHeight()) {

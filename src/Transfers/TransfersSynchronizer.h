@@ -4,6 +4,8 @@
 
 #pragma once
 
+#include <memory>
+
 #include "Common/ObserverManager.h"
 #include "ITransfersSynchronizer.h"
 #include "IBlockchainSynchronizer.h"
